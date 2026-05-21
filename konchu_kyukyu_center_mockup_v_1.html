@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>昆虫救急センター</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#eef1ec;
+    font-family:"Zen Kurenaido",sans-serif;
+    color:#2b2b2b;
+    line-height:1.7;
+}
+
+header{
+    background:#4f6652;
+    color:white;
+    padding:34px 20px;
+    text-align:center;
+    border-bottom:4px solid #3e5140;
+}
+
+header h1{
+    margin:0;
+    font-size:38px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+header p{
+    margin-top:10px;
+    opacity:0.9;
+    font-size:14px;
+}
+
+main{
+    max-width:950px;
+    margin:auto;
+    padding:28px;
+}
+
+.card{
+    background:white;
+    border-radius:14px;
+    padding:24px;
+    margin-bottom:28px;
+    border:1px solid #d6ddd2;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+h2{
+    margin-top:0;
+    color:#4f6652;
+    font-size:24px;
+    border-left:5px solid #4f6652;
+    padding-left:12px;
+}
+
+label{
+    display:block;
+    margin-top:18px;
+    font-weight:500;
+}
+
+input,select,textarea{
+    width:100%;
+    padding:13px;
+    border-radius:10px;
+    border:1px solid #bfc8bb;
+    margin-top:8px;
+    font-size:15px;
+    box-sizing:border-box;
+    background:#fafcf9;
+    color:#222;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    outline:none;
+    border-color:#4f6652;
+}
+
+textarea{
+    resize:vertical;
+    min-height:120px;
+}
+
+button{
+    margin-top:10px;
+    background:#4f6652;
+    color:white;
+    border:none;
+    padding:13px 22px;
+    border-radius:10px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    background:#445846;
+}
+
+.result{
+    margin-top:24px;
+    padding:20px;
+    border-radius:12px;
+    background:#f5f8f3;
+    border:1px solid #cfd8cb;
+    display:none;
+}
+
+.warning{
+    color:#8a2f2f;
+    font-weight:bold;
+}
+
+.templateBox{
+    background:#f3f5f1;
+    border:1px solid #d5dbd1;
+    padding:16px;
+    border-radius:10px;
+    white-space:pre-wrap;
+    font-family:monospace;
+    margin-top:18px;
+}
+
+.tag{
+    display:inline-block;
+    background:#e2e9df;
+    color:#4f6652;
+    padding:6px 12px;
+    border-radius:999px;
+    margin:4px;
+    font-size:13px;
+}
+
+ol{
+    padding-left:22px;
+}
+
+footer{
+    text-align:center;
+    padding:35px;
+    color:#666;
+    font-size:13px;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>昆虫救急センター</h1>
+    <p>昆虫新聞プロジェクト / 昆虫の異常・病気を検索・相談できます</p>
+</header>
+
+<main>
+
+<div class="card">
+    <h2>症状検索</h2>
+
+    <label>昆虫名</label>
+    <input type="text" id="species" placeholder="例：ニジイロクワガタ">
+
+    <label>現在の症状</label>
+    <select id="symptom">
+        <option>動かない</option>
+        <option>羽が閉じない</option>
+        <option>ひっくり返る</option>
+        <option>エサを食べない</option>
+        <option>体が黒く変色</option>
+    </select>
+
+    <label>詳しい状況</label>
+    <textarea id="detail" placeholder="例：昨日までは元気だったが、今朝から動かない"></textarea>
+
+    <button onclick="diagnose()">診断する</button>
+
+    <div class="result" id="resultBox"></div>
+</div>
+
+<div class="card">
+    <h2>昆虫救急センター相談所</h2>
+
+    <p>
+        検索結果だけでは判断が難しい場合は、閑話くらぶ相談所をご利用ください。<br>
+        投稿内容は昆虫救急センター管理者（昆虫新聞運営）が確認し、可能な範囲で原因推測や対処法を返信します。
+    </p>
+
+    <p>
+        投稿時には、昆虫名・症状・発生時期・飼育環境などをできるだけ詳しく記載してください。
+    </p>
+
+    <p>
+        画像が必要な場合は、
+        Catbox に画像をアップロードし、表示された画像URLを投稿文へ貼り付けてください。
+    </p>
+
+    <div class="tag">羽化不全</div>
+    <div class="tag">弱り</div>
+    <div class="tag">変色</div>
+    <div class="tag">緊急</div>
+
+    <button onclick="makeTemplate()">相談テンプレートを作成</button>
+
+    <button onclick="openBoard()">閑話くらぶを開く</button>
+
+    <div class="templateBox" id="templateBox" style="display:none"></div>
+</div>
+
+<div class="card">
+    <h2>Catbox画像アップ方法</h2>
+
+    <ol>
+        <li>Catboxへアクセス</li>
+        <li>画像を選択してアップロード</li>
+        <li>表示されたURLをコピー</li>
+        <li>閑話くらぶ投稿欄に貼り付け</li>
+    </ol>
+</div>
+
+</main>
+
+<footer>
+    © 昆虫救急センター / 昆虫新聞プロジェクト
+</footer>
+
+<script>
+function diagnose(){
+
+    const symptom = document.getElementById("symptom").value;
+    const insect = document.getElementById("species").value;
+    const resultBox = document.getElementById("resultBox");
+
+    let result = "";
+
+    if(symptom === "羽が閉じない"){
+        result = `
+        <h3>羽化不全の可能性</h3>
+        <p>
+        ${insect} に羽化不全が発生している可能性があります。<br><br>
+        <span class="warning">緊急度：高</span><br>
+        湿度不足・羽化スペース不足・衰弱などが考えられます。
+        </p>
+        `;
+    }
+
+    else if(symptom === "動かない"){
+        result = `
+        <h3>衰弱・温度異常の可能性</h3>
+        <p>
+        高温・低温・脱水・寿命末期などが考えられます。<br>
+        温度と水分状態を確認してください。
+        </p>
+        `;
+    }
+
+    else if(symptom === "ひっくり返る"){
+        result = `
+        <h3>脚力低下の可能性</h3>
+        <p>
+        衰弱や脱水が疑われます。<br>
+        昆虫ゼリー交換や保湿を試してください。
+        </p>
+        `;
+    }
+
+    else if(symptom === "エサを食べない"){
+        result = `
+        <h3>環境ストレスの可能性</h3>
+        <p>
+        温度変化・寿命・体調不良などが考えられます。
+        </p>
+        `;
+    }
+
+    else if(symptom === "体が黒く変色"){
+        result = `
+        <h3>感染・腐敗の可能性</h3>
+        <p>
+        細菌・カビ・死亡後変色などが考えられます。<br>
+        他個体と隔離してください。
+        </p>
+        `;
+    }
+
+    resultBox.style.display = "block";
+    resultBox.innerHTML = result;
+}
+
+function openBoard(){
+    window.open("https://personal.chi-zu.net/R1bN4Z9H10.html", "_blank");
+}
+
+function makeTemplate(){
+
+    const species = document.getElementById("species").value;
+    const symptom = document.getElementById("symptom").value;
+    const detail = document.getElementById("detail").value;
+
+    const text = `【昆虫】\n${species}\n\n【症状】\n${symptom}\n\n【詳細】\n${detail}\n\n【温度】\n\n【飼育環境】\n\n【画像URL】\n\n【補足】`;
+
+    const box = document.getElementById("templateBox");
+
+    box.style.display = "block";
+    box.textContent = text;
+}
+</script>
+
+</body>
+</html>
