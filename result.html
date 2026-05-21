@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>診断 | 昆虫救急センター</title>
+<title>診断結果 | 昆虫救急センター</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,13 +61,13 @@ h2{
     padding-left:12px;
 }
 
-.danger{
-    font-size:26px;
-    color:#8a2f2f;
-}
-
 .info{
     margin-top:12px;
+}
+
+.danger{
+    font-size:28px;
+    color:#8a2f2f;
 }
 
 button{
@@ -87,13 +87,6 @@ button:hover{
     background:#445846;
 }
 
-footer{
-    text-align:center;
-    padding:30px;
-    color:#666;
-    font-size:13px;
-}
-
 .tag{
     display:inline-block;
     background:#e2e9df;
@@ -104,13 +97,25 @@ footer{
     font-size:13px;
 }
 
+footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+    font-size:13px;
+}
+
 </style>
 </head>
 <body>
 
 <header>
+
     <h1>昆虫救急センター</h1>
-    <p>診断</p>
+
+    <p>
+        診断結果
+    </p>
+
 </header>
 
 <main>
@@ -130,7 +135,7 @@ footer{
     </div>
 
     <div class="info">
-        <strong>診断：</strong>
+        <strong>診断結果：</strong>
         <span id="diagnosis"></span>
     </div>
 
@@ -140,7 +145,10 @@ footer{
 
     <h2>危険度</h2>
 
-    <div class="danger" id="danger"></div>
+    <div
+        class="danger"
+        id="danger"
+    ></div>
 
 </div>
 
@@ -177,6 +185,14 @@ footer{
 
 <div class="card">
 
+    <h2>詳細情報</h2>
+
+    <div id="detail"></div>
+
+</div>
+
+<div class="card">
+
     <h2>相談</h2>
 
     <p>
@@ -193,7 +209,7 @@ footer{
 <div class="card">
 
     <button onclick="goBack()">
-        検索画面へ戻る
+        診断ページへ戻る
     </button>
 
 </div>
@@ -206,13 +222,26 @@ footer{
 
 <script>
 
-const params = new URLSearchParams(window.location.search);
+const params =
+    new URLSearchParams(window.location.search);
 
-const symptom = params.get("symptom");
-const species = params.get("species");
+const symptom =
+    params.get("symptom");
 
-document.getElementById("species").textContent = species;
-document.getElementById("symptom").textContent = symptom;
+const species =
+    params.get("species");
+
+const detail =
+    params.get("detail");
+
+document.getElementById("species").textContent =
+    species;
+
+document.getElementById("symptom").textContent =
+    symptom;
+
+document.getElementById("detail").textContent =
+    detail;
 
 let diagnosis = "";
 let danger = "";
@@ -223,6 +252,7 @@ let count = 0;
 if(symptom === "羽が閉じない"){
 
     diagnosis = "羽化不全の可能性";
+
     danger = "★★★★★";
 
     cause = `
@@ -242,7 +272,9 @@ if(symptom === "羽が閉じない"){
 
 else if(symptom === "動かない"){
 
-    diagnosis = "衰弱・温度異常の可能性";
+    diagnosis =
+        "衰弱・温度異常の可能性";
+
     danger = "★★★★☆";
 
     cause = `
@@ -263,7 +295,9 @@ else if(symptom === "動かない"){
 
 else if(symptom === "ひっくり返る"){
 
-    diagnosis = "脚力低下の可能性";
+    diagnosis =
+        "脚力低下の可能性";
+
     danger = "★★★☆☆";
 
     cause = `
@@ -281,7 +315,9 @@ else if(symptom === "ひっくり返る"){
 
 else if(symptom === "エサを食べない"){
 
-    diagnosis = "環境ストレスの可能性";
+    diagnosis =
+        "環境ストレスの可能性";
+
     danger = "★★☆☆☆";
 
     cause = `
@@ -300,7 +336,9 @@ else if(symptom === "エサを食べない"){
 
 else if(symptom === "体が黒く変色"){
 
-    diagnosis = "感染・腐敗の可能性";
+    diagnosis =
+        "感染・腐敗の可能性";
+
     danger = "★★★★★";
 
     cause = `
@@ -317,11 +355,20 @@ else if(symptom === "体が黒く変色"){
     count = 13;
 }
 
-document.getElementById("diagnosis").innerHTML = diagnosis;
-document.getElementById("danger").innerHTML = danger;
-document.getElementById("cause").innerHTML = cause;
-document.getElementById("solution").innerHTML = solution;
-document.getElementById("count").innerHTML = count;
+document.getElementById("diagnosis").innerHTML =
+    diagnosis;
+
+document.getElementById("danger").innerHTML =
+    danger;
+
+document.getElementById("cause").innerHTML =
+    cause;
+
+document.getElementById("solution").innerHTML =
+    solution;
+
+document.getElementById("count").innerHTML =
+    count;
 
 function openBoard(){
 
@@ -333,7 +380,8 @@ function openBoard(){
 
 function goBack(){
 
-    window.location.href = "index.html";
+    window.location.href =
+        "diagnosis.html";
 }
 
 </script>
