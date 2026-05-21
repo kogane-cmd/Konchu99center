@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>診断 | 昆虫救急センター</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+    margin:0;
+    background:#eef1ec;
+    color:#2b2b2b;
+    font-family:"Zen Kurenaido",sans-serif;
+    line-height:1.8;
+}
+
+header{
+    background:#4f6652;
+    color:white;
+    padding:32px 20px;
+    text-align:center;
+    border-bottom:4px solid #3e5140;
+}
+
+header h1{
+    margin:0;
+    font-size:38px;
+}
+
+header p{
+    margin-top:10px;
+    font-size:14px;
+    opacity:0.9;
+}
+
+main{
+    max-width:900px;
+    margin:auto;
+    padding:28px;
+}
+
+.card{
+    background:white;
+    border-radius:14px;
+    padding:24px;
+    margin-bottom:28px;
+    border:1px solid #d6ddd2;
+    box-shadow:0 2px 8px rgba(0,0,0,0.05);
+}
+
+h2{
+    margin-top:0;
+    color:#4f6652;
+    border-left:5px solid #4f6652;
+    padding-left:12px;
+}
+
+.danger{
+    font-size:26px;
+    color:#8a2f2f;
+}
+
+.info{
+    margin-top:12px;
+}
+
+button{
+    font-family:"Zen Kurenaido",sans-serif;
+    background:#4f6652;
+    color:white;
+    border:none;
+    padding:13px 22px;
+    border-radius:10px;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.2s;
+    margin-right:10px;
+}
+
+button:hover{
+    background:#445846;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#666;
+    font-size:13px;
+}
+
+.tag{
+    display:inline-block;
+    background:#e2e9df;
+    color:#4f6652;
+    padding:6px 12px;
+    border-radius:999px;
+    margin:4px;
+    font-size:13px;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>昆虫救急センター</h1>
+    <p>診断</p>
+</header>
+
+<main>
+
+<div class="card">
+
+    <h2>診断情報</h2>
+
+    <div class="info">
+        <strong>昆虫名：</strong>
+        <span id="species"></span>
+    </div>
+
+    <div class="info">
+        <strong>症状：</strong>
+        <span id="symptom"></span>
+    </div>
+
+    <div class="info">
+        <strong>診断：</strong>
+        <span id="diagnosis"></span>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <h2>危険度</h2>
+
+    <div class="danger" id="danger"></div>
+
+</div>
+
+<div class="card">
+
+    <h2>考えられる原因</h2>
+
+    <div id="cause"></div>
+
+</div>
+
+<div class="card">
+
+    <h2>対処法</h2>
+
+    <div id="solution"></div>
+
+</div>
+
+<div class="card">
+
+    <h2>過去の診断件数</h2>
+
+    <p>
+        この症状は過去に
+        <strong id="count">0</strong>
+        件診断されています。
+    </p>
+
+    <div class="tag">症例データベース</div>
+    <div class="tag">統計情報</div>
+
+</div>
+
+<div class="card">
+
+    <h2>相談</h2>
+
+    <p>
+        診断だけでは判断が難しい場合は、
+        閑話くらぶ相談所をご利用ください。
+    </p>
+
+    <button onclick="openBoard()">
+        閑話くらぶを開く
+    </button>
+
+</div>
+
+<div class="card">
+
+    <button onclick="goBack()">
+        検索画面へ戻る
+    </button>
+
+</div>
+
+</main>
+
+<footer>
+    © 昆虫救急センター / 昆虫新聞プロジェクト
+</footer>
+
+<script>
+
+const params = new URLSearchParams(window.location.search);
+
+const symptom = params.get("symptom");
+const species = params.get("species");
+
+document.getElementById("species").textContent = species;
+document.getElementById("symptom").textContent = symptom;
+
+let diagnosis = "";
+let danger = "";
+let cause = "";
+let solution = "";
+let count = 0;
+
+if(symptom === "羽が閉じない"){
+
+    diagnosis = "羽化不全の可能性";
+    danger = "★★★★★";
+
+    cause = `
+    ・湿度不足<br>
+    ・羽化スペース不足<br>
+    ・衰弱
+    `;
+
+    solution = `
+    ・転倒防止を行う<br>
+    ・高湿度環境で管理<br>
+    ・無理に羽を動かさない
+    `;
+
+    count = 52;
+}
+
+else if(symptom === "動かない"){
+
+    diagnosis = "衰弱・温度異常の可能性";
+    danger = "★★★★☆";
+
+    cause = `
+    ・高温<br>
+    ・低温<br>
+    ・脱水<br>
+    ・寿命
+    `;
+
+    solution = `
+    ・温度確認<br>
+    ・保湿<br>
+    ・昆虫ゼリー交換
+    `;
+
+    count = 81;
+}
+
+else if(symptom === "ひっくり返る"){
+
+    diagnosis = "脚力低下の可能性";
+    danger = "★★★☆☆";
+
+    cause = `
+    ・衰弱<br>
+    ・脱水
+    `;
+
+    solution = `
+    ・転倒防止材設置<br>
+    ・水分補給
+    `;
+
+    count = 33;
+}
+
+else if(symptom === "エサを食べない"){
+
+    diagnosis = "環境ストレスの可能性";
+    danger = "★★☆☆☆";
+
+    cause = `
+    ・温度変化<br>
+    ・寿命<br>
+    ・環境不適応
+    `;
+
+    solution = `
+    ・環境安定化<br>
+    ・静かな場所で管理
+    `;
+
+    count = 21;
+}
+
+else if(symptom === "体が黒く変色"){
+
+    diagnosis = "感染・腐敗の可能性";
+    danger = "★★★★★";
+
+    cause = `
+    ・細菌<br>
+    ・カビ<br>
+    ・腐敗
+    `;
+
+    solution = `
+    ・他個体と隔離<br>
+    ・マット交換
+    `;
+
+    count = 13;
+}
+
+document.getElementById("diagnosis").innerHTML = diagnosis;
+document.getElementById("danger").innerHTML = danger;
+document.getElementById("cause").innerHTML = cause;
+document.getElementById("solution").innerHTML = solution;
+document.getElementById("count").innerHTML = count;
+
+function openBoard(){
+
+    window.open(
+        "https://personal.chi-zu.net/R1bN4Z9H10.html",
+        "_blank"
+    );
+}
+
+function goBack(){
+
+    window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
