@@ -62,39 +62,6 @@ h2{
     padding-left:12px;
 }
 
-label{
-    display:block;
-    margin-top:18px;
-    font-weight:500;
-}
-
-input,
-select,
-textarea{
-    width:100%;
-    padding:13px;
-    border-radius:10px;
-    border:1px solid #bfc8bb;
-    margin-top:8px;
-    font-size:15px;
-    box-sizing:border-box;
-    background:#fafcf9;
-    color:#222;
-    font-family:"Zen Kurenaido",sans-serif;
-}
-
-input:focus,
-select:focus,
-textarea:focus{
-    outline:none;
-    border-color:#4f6652;
-}
-
-textarea{
-    resize:vertical;
-    min-height:120px;
-}
-
 button{
     font-family:"Zen Kurenaido",sans-serif;
     margin-top:10px;
@@ -110,16 +77,6 @@ button{
 
 button:hover{
     background:#445846;
-}
-
-.templateBox{
-    background:#f3f5f1;
-    border:1px solid #d5dbd1;
-    padding:16px;
-    border-radius:10px;
-    white-space:pre-wrap;
-    font-family:monospace;
-    margin-top:18px;
 }
 
 .tag{
@@ -148,11 +105,14 @@ footer{
 <body>
 
 <header>
+
     <h1>昆虫救急センター</h1>
 
     <p>
-        昆虫新聞プロジェクト / 昆虫の異常・病気を検索・相談できます
+        昆虫新聞プロジェクト /
+        昆虫の異常・病気を検索・相談できます
     </p>
+
 </header>
 
 <main>
@@ -161,38 +121,13 @@ footer{
 
     <h2>症状検索</h2>
 
-    <label>昆虫名</label>
+    <p>
+        昆虫の症状検索・診断を行います。<br>
+        診断ページへ進み、症状を入力してください。
+    </p>
 
-    <input
-        type="text"
-        id="species"
-        placeholder="例：ニジイロクワガタ"
-    >
-
-    <label>現在の症状</label>
-
-    <select id="symptom">
-
-        <option>動かない</option>
-        <option>羽が閉じない</option>
-        <option>ひっくり返る</option>
-        <option>エサを食べない</option>
-        <option>体が黒く変色</option>
-
-    </select>
-
-    <label>
-        詳しい状況
-        （相談テンプレートや記録にも反映されます）
-    </label>
-
-    <textarea
-        id="detail"
-        placeholder="例：昨日までは元気だったが、今朝から動かない"
-    ></textarea>
-
-    <button onclick="goDiagnosis()">
-        診断ページへ
+    <button onclick="openDiagnosis()">
+        診断ページを開く
     </button>
 
 </div>
@@ -230,19 +165,9 @@ footer{
 
     <br>
 
-    <button onclick="makeTemplate()">
-        相談テンプレートを作成
-    </button>
-
     <button onclick="openBoard()">
         閑話くらぶを開く
     </button>
-
-    <div
-        class="templateBox"
-        id="templateBox"
-        style="display:none"
-    ></div>
 
 </div>
 
@@ -283,24 +208,9 @@ footer{
 
 <script>
 
-function goDiagnosis(){
+function openDiagnosis(){
 
-    const species =
-        document.getElementById("species").value;
-
-    const symptom =
-        document.getElementById("symptom").value;
-
-    const detail =
-        document.getElementById("detail").value;
-
-    window.location.href =
-        "diagnosis.html?symptom="
-        + encodeURIComponent(symptom)
-        + "&species="
-        + encodeURIComponent(species)
-        + "&detail="
-        + encodeURIComponent(detail);
+    window.location.href = "diagnosis.html";
 }
 
 function openBoard(){
@@ -309,43 +219,6 @@ function openBoard(){
         "https://personal.chi-zu.net/R1bN4Z9H10.html",
         "_blank"
     );
-}
-
-function makeTemplate(){
-
-    const species =
-        document.getElementById("species").value;
-
-    const symptom =
-        document.getElementById("symptom").value;
-
-    const detail =
-        document.getElementById("detail").value;
-
-    const text =
-`【昆虫】
-${species}
-
-【症状】
-${symptom}
-
-【詳細】
-${detail}
-
-【温度】
-
-【飼育環境】
-
-【画像URL】
-
-【補足】`;
-
-    const box =
-        document.getElementById("templateBox");
-
-    box.style.display = "block";
-
-    box.textContent = text;
 }
 
 </script>
